@@ -33,5 +33,19 @@ class Task(models.Model):
 
 
 #Модель Пост
+class Post(models.Model):
+    title = models.CharField(max_length=100)
+    content = models.TextField()
+    date_of_publication = models.DateField()
+
 
 #Модель коментар
+class Comment(models.Model):
+    comment_author = models.CharField(max_length=100)
+    text = models.TextField()
+    date_of_publication = models.DateTimeField()
+
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE
+    )

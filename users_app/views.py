@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
-from .models import User, Task
+from .models import User, Task, Post, Comment
+from django.http import HttpResponse
 
 def create_user(request):
     if request.method == 'POST':
@@ -37,3 +38,20 @@ def change_task_status(request, new_status, task_id):
         task.save()
 
     return redirect('tasks')
+
+#posts & comments funcs
+
+def assign_comment_to_post(request, comment_id, post_id):    
+    try:
+        comment = Comment.objects.get(id=comment_id)
+        post = Post.objects.get(id=post_id)
+        comment.post = post
+        comment.save()
+
+    except Comment.DoesNotExist:
+        return HttpResponse("Comment not found")
+
+    except Post.DoesNotExist:
+        return HttpResponse("Post not found")
+
+    return redirect('comments')
