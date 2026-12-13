@@ -14,6 +14,23 @@ class User(models.Model):
     age = models.IntegerField(null=True)
 
 #Модель Task
+class Task(models.Model):
+    name = models.CharField(max_length=100)
+    desc = models.TextField()
+    STATUSES = (
+    ('UNDONE', 'Undone'),
+    ('IN PROCESS', 'In Process'),
+    ('DONE', 'Done'),)
+    
+    status = models.CharField(max_length=20, choices=STATUSES, default='UNDONE')
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True
+    )
+
+
 
 #Модель Пост
 

@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .models import User
+from .models import User, Task
 
 def create_user(request):
     if request.method == 'POST':
@@ -20,7 +20,20 @@ def create_user(request):
 
     return render(request, 'create_user.html')
 
-def change_role(request, user_id):
+def change_role_to_admin(request, user_id):
     user = User.objects.get(id=user_id)
     user.role = 'admin'
     user.save()
+
+#tasks funcs
+
+def change_task_status(request, new_status, task_id):
+    task = Task.objects.get(id=task_id)
+
+    allowed_statuses = [status[0] for status in Task.STATUSES]
+
+    if new_status in allowed_statuses:
+        task.status = new_status 
+        task.save()
+
+    return redirect('tasks')
