@@ -16,13 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from . import views
+from users_app import views as users_app_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path(
         'assign-comment/<int:comment_id>/<int:post_id>/',
-        views.assign_comment_to_post,
+        users_app_views.assign_comment_to_post,
         name='assign_comment'
     ),
 ]
