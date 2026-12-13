@@ -10,6 +10,11 @@ class User(models.Model):
         ("moderator", "Moderator"),
         ("user", "User"),
     ) 
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES)
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='user')
     age = models.IntegerField(null=True)
 
+#Модель Task
+
+#Модель Пост
+
+#Модель коментар
